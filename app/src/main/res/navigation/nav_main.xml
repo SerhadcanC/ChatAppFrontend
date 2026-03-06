@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/nav_main"
+    app:startDestination="@id/roomsFragment">
+
+    <fragment
+        android:id="@+id/roomsFragment"
+        android:name="com.example.chatapp.fragments.RoomsFragment"
+        android:label="Chats">
+        <action
+            android:id="@+id/actionRoomsToChat"
+            app:destination="@id/chatFragment"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left"
+            app:popEnterAnim="@anim/slide_in_left"
+            app:popExitAnim="@anim/slide_out_right"/>
+        <action
+            android:id="@+id/actionRoomsToNewChat"
+            app:destination="@id/newChatFragment"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left"
+            app:popEnterAnim="@anim/slide_in_left"
+            app:popExitAnim="@anim/slide_out_right"/>
+    </fragment>
+
+    <fragment
+        android:id="@+id/chatFragment"
+        android:name="com.example.chatapp.fragments.ChatFragment"
+        android:label="Chat">
+        <argument
+            android:name="room"
+            app:argType="com.example.chatapp.models.Room"/>
+    </fragment>
+
+    <fragment
+        android:id="@+id/newChatFragment"
+        android:name="com.example.chatapp.fragments.NewChatFragment"
+        android:label="New Chat"/>
+
+</navigation>
